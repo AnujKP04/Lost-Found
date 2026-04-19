@@ -20,7 +20,7 @@
 }
 .back-btn:hover {
   background: var(--color-indigo-subtle);
-  color: var(--color-indigo-light);
+  color: var(--color-indigo-dark);
   border-color: var(--color-indigo);
 }
 
@@ -272,5 +272,43 @@
   .match-banner-content {
     flex-direction: column;
   }
+}
+
+/* ========== Delete Confirmation Modal ========== */
+.delete-modal-container {
+  background: var(--bg-card, #fff);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+  animation: lbScaleIn 250ms ease;
+  position: relative;
+  z-index: 10001;
+  text-align: center;
+}
+
+.delete-modal-container h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.delete-modal-container p {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-xl);
+  line-height: 1.5;
+}
+
+.delete-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.delete-modal-actions button {
+  min-width: 120px;
 }
 

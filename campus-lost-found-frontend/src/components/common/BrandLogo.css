@@ -1,106 +1,83 @@
-.brand-logo {
+.brand-logo-custom {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  text-decoration: none;
 }
 
-.brand-mark {
+.custom-logo-core {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(99, 102, 241, 0.1), transparent);
   flex-shrink: 0;
 }
 
-.brand-mark-core {
+.custom-logo-core span {
   position: absolute;
-  inset: 2px auto auto 2px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #9edbff 0%, #60a5fa 45%, #6366f1 100%);
-  border: 4px solid #4f46e5;
-  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.28);
+  font-family: inherit;
+  font-weight: 800;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
 
-.brand-mark-handle {
-  position: absolute;
-  right: 2px;
-  bottom: 4px;
-  width: 20px;
-  height: 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
-  transform: rotate(42deg);
-  transform-origin: center;
-  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.24);
-}
-
-.brand-mark-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0) 70%);
-  pointer-events: none;
-}
-
-.brand-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.brand-title {
-  font-size: 1rem;
-  line-height: 1.1;
-  font-weight: var(--font-weight-bold);
-  color: var(--text-primary);
-}
-
-.brand-title span {
-  background: linear-gradient(110deg, #4f46e5 10%, #6366f1 55%, #60a5fa 100%);
+.custom-logo-core .c-letter {
+  font-size: 34px;
+  left: 0;
+  top: 2px;
+  background: linear-gradient(180deg, var(--color-indigo-dark, #3730A3), var(--color-indigo, #6366F1));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  background-clip: text;
+}
+.custom-logo-core .l-letter {
+  font-size: 20px;
+  color: var(--color-indigo, #4F46E5);
+  right: 12px;
+  top: 2px;
+}
+.custom-logo-core .f-letter {
+  font-size: 18px;
+  color: var(--color-warning, #FBBF24);
+  right: 0;
+  bottom: 8px;
+}
+.custom-logo-core .mag-glass {
+  font-size: 22px;
+  right: -5px;
+  bottom: -5px;
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
 }
 
-.brand-subtitle {
-  font-size: var(--font-size-xs);
-  color: var(--text-muted);
+.custom-logo-text-core {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  text-align: left;
 }
 
-.brand-logo.sm .brand-mark {
-  width: 38px;
-  height: 38px;
-}
-.brand-logo.sm .brand-mark-core {
-  width: 26px;
-  height: 26px;
-  border-width: 3px;
-}
-.brand-logo.sm .brand-mark-handle {
-  width: 14px;
-  height: 8px;
-}
-.brand-logo.sm .brand-title {
-  font-size: 0.9rem;
+/* Base size adjustments */
+.brand-logo-custom.compact {
+  gap: 8px;
 }
 
-.brand-logo.lg .brand-mark {
-  width: 64px;
-  height: 64px;
-}
-.brand-logo.lg .brand-mark-core {
-  width: 44px;
-  height: 44px;
-}
-.brand-logo.lg .brand-mark-handle {
-  width: 24px;
-  height: 14px;
-}
-.brand-logo.lg .brand-title {
-  font-size: 1.12rem;
-}
+/* Small Size */
+.brand-logo-custom.sm .custom-logo-core { width: 34px; height: 34px; }
+.brand-logo-custom.sm .c-letter { font-size: 24px; top: -1px; }
+.brand-logo-custom.sm .l-letter { font-size: 14px; right: 8px; top: 0; }
+.brand-logo-custom.sm .f-letter { font-size: 12px; bottom: 4px; right: 0; }
+.brand-logo-custom.sm .mag-glass { font-size: 16px; bottom: -4px; right: -4px; }
+.brand-logo-custom.sm .custom-logo-text-core { font-size: 11px; }
 
-.brand-logo.compact .brand-copy {
-  gap: 0;
-}
+/* Large Size */
+.brand-logo-custom.lg .custom-logo-core { width: 66px; height: 66px; }
+.brand-logo-custom.lg .c-letter { font-size: 46px; left: 0; top: 4px; }
+.brand-logo-custom.lg .l-letter { font-size: 28px; right: 12px; top: 4px; }
+.brand-logo-custom.lg .f-letter { font-size: 26px; right: 0; bottom: 10px; }
+.brand-logo-custom.lg .mag-glass { font-size: 32px; right: -6px; bottom: -6px; }
+.brand-logo-custom.lg .custom-logo-text-core { font-size: 16px; }

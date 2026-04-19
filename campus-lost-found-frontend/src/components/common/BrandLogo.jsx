@@ -1,19 +1,17 @@
 import './BrandLogo.css';
 
-export default function BrandLogo({ size = 'md', showText = true, subtitle = false, compact = false }) {
+export default function BrandLogo({ size = 'md', showText = true, compact = false }) {
   return (
-    <div className={`brand-logo ${size} ${compact ? 'compact' : ''}`}>
-      <span className="brand-mark" aria-hidden="true">
-        <span className="brand-mark-core" />
-        <span className="brand-mark-handle" />
-        <span className="brand-mark-glow" />
-      </span>
+    <div className={`brand-logo-custom ${size} ${compact ? 'compact' : ''}`}>
+      <div className="custom-logo-core">
+        <span className="c-letter">C</span>
+        <span className="l-letter">L</span>
+        <span className="f-letter">F</span>
+        <span className="mag-glass">🔍</span>
+      </div>
       {showText && (
-        <div className="brand-copy">
-          <p className="brand-title">
-            Campus <span>Lost &amp; Found</span>
-          </p>
-          {subtitle && <p className="brand-subtitle">Find fast. Return securely.</p>}
+        <div className="custom-logo-text-core">
+          Campus<br/>Lost & Found
         </div>
       )}
     </div>
