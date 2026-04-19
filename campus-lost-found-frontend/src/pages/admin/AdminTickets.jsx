@@ -17,7 +17,7 @@ export default function AdminTickets() {
   const fetchTickets = async (p = 0) => {
     setLoading(true);
     try {
-      const res = await getAdminTickets({ page: p, size: 15 });
+      const res = await getAdminTickets({ page: p, size: 10 });
       setTickets(res.data.content);
       setTotalPages(res.data.totalPages);
       setPage(p);
@@ -62,7 +62,7 @@ export default function AdminTickets() {
             {tickets.map(t => (
               <tr key={t.id}>
                 <td>#{t.id}</td>
-                <td className="table-title" onClick={() => navigate(`/tickets/${t.id}`)} style={{cursor:'pointer', color:'var(--color-indigo-light)'}}>
+                <td className="table-title" onClick={() => navigate(`/tickets/${t.id}`)} style={{cursor:'pointer', color:'var(--color-indigo)', fontWeight: '600'}}>
                   {t.title}
                 </td>
                 <td><Badge status={t.type} size="sm" /></td>

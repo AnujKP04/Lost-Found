@@ -175,6 +175,14 @@
 }
 
 /* Collapsed state */
+.collapsed .sidebar-header {
+  padding: 0;
+  justify-content: center;
+}
+.collapsed .sidebar-logo {
+  overflow: visible;
+  margin: 0 auto;
+}
 .collapsed .sidebar-link {
   justify-content: center;
   padding: 10px;

@@ -29,6 +29,7 @@ export default function TicketDetailPage() {
   const [loading, setLoading] = useState(true);
   const [returnModalOpen, setReturnModalOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   // Get sourceTicketId from navigation state (when coming from a match notification)
@@ -47,15 +48,14 @@ export default function TicketDetailPage() {
 
   useEffect(() => { fetchTicket(); }, [id]);
 
-  const handleDelete = async () => {
-    if (!window.confirm('Are you sure you want to delete this ticket?')) return;
+  const handleDeleteConfirm = async () => {
     setDeleting(true);
     try {
       await deleteTicket(id);
+      setDeleteModalOpen(false);
       navigate('/my-tickets');
     } catch (err) {
       console.error(err);
-    } finally {
       setDeleting(false);
     }
   };
@@ -171,9 +171,9 @@ export default function TicketDetailPage() {
             )}
 
             {/* Owner/Admin delete */}
-            {(isOwner || isAdmin) && (
+            {(isAdmin || (isOwner && ticket.status !== 'CLOSED')) && (
               <div className="detail-actions">
-                <Button variant="danger" onClick={handleDelete} loading={deleting}>
+                <Button variant="danger" onClick={() => setDeleteModalOpen(true)} loading={deleting}>
                   🗑️ Delete Ticket
                 </Button>
               </div>
@@ -207,6 +207,27 @@ export default function TicketDetailPage() {
               ✕
             </button>
             <img src={ticket.imageUrl} alt={ticket.title} />
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {deleteModalOpen && (
+        <div className="image-lightbox-overlay" onClick={() => setDeleteModalOpen(false)}>
+          <div
+            className="delete-modal-container"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3>Delete Ticket</h3>
+            <p>Are you sure you want to delete this ticket? This action cannot be undone.</p>
+            <div className="delete-modal-actions">
+              <Button variant="secondary" onClick={() => setDeleteModalOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="danger" onClick={handleDeleteConfirm} loading={deleting}>
+                Delete
+              </Button>
+            </div>
           </div>
         </div>
       )}

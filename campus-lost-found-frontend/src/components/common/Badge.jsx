@@ -6,7 +6,7 @@ const statusColors = {
   RETURN_INITIATED: 'orange',
   CLOSED: 'success',
   LOST: 'danger',
-  FOUND: 'info',
+  FOUND: 'success',
   PENDING_CONFIRMATION: 'warning',
   CONFIRMED: 'success',
   REJECTED: 'danger',
