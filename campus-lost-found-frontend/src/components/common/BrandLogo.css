@@ -1,0 +1,106 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.brand-mark-core {
+  position: absolute;
+  inset: 2px auto auto 2px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #9edbff 0%, #60a5fa 45%, #6366f1 100%);
+  border: 4px solid #4f46e5;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.28);
+}
+
+.brand-mark-handle {
+  position: absolute;
+  right: 2px;
+  bottom: 4px;
+  width: 20px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  transform: rotate(42deg);
+  transform-origin: center;
+  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.24);
+}
+
+.brand-mark-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0) 70%);
+  pointer-events: none;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-title {
+  font-size: 1rem;
+  line-height: 1.1;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.brand-title span {
+  background: linear-gradient(110deg, #4f46e5 10%, #6366f1 55%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.brand-logo.sm .brand-mark {
+  width: 38px;
+  height: 38px;
+}
+.brand-logo.sm .brand-mark-core {
+  width: 26px;
+  height: 26px;
+  border-width: 3px;
+}
+.brand-logo.sm .brand-mark-handle {
+  width: 14px;
+  height: 8px;
+}
+.brand-logo.sm .brand-title {
+  font-size: 0.9rem;
+}
+
+.brand-logo.lg .brand-mark {
+  width: 64px;
+  height: 64px;
+}
+.brand-logo.lg .brand-mark-core {
+  width: 44px;
+  height: 44px;
+}
+.brand-logo.lg .brand-mark-handle {
+  width: 24px;
+  height: 14px;
+}
+.brand-logo.lg .brand-title {
+  font-size: 1.12rem;
+}
+
+.brand-logo.compact .brand-copy {
+  gap: 0;
+}

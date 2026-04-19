@@ -1,0 +1,11 @@
+.spinner-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+.spinner {
+  border: 3px solid;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
